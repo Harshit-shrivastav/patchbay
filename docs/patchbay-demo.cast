@@ -1,0 +1,8 @@
+{"version": 2, "width": 118, "height": 42, "timestamp": 1797505316, "idle_time_limit": 2.0, "env": {"TERM": "xterm-256color", "SHELL": "/bin/bash"}}
+[0.142, "o", "Traceback (most recent call last):\r\n"]
+[0.142, "o", "  File \"/usr/lib/python3.10/runpy.py\", line 196, in _run_module_as_main\r\n"]
+[0.143, "o", "    return _run_code(code, main_globals, None,\r\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\r\n    exec(code, run_globals)\r\n  File \"/downloads/patchbay/patchbay/cli.py\", line 386, in <module>\r\n    raise SystemExit(main())\r\n  File \"/downloads/patchbay/patchbay/cli.py\", line 372, in main\r\n    parser = build_parser()\r\n  File \"/downloads/patchbay/patchbay/cli.py\", line 346, in build_parser\r\n    rep.add_argument(\"--traces\", action=\"store_true\", help=\"one line per run with its Sentry trace\")\r\n  File \"/usr/lib/python3.10/argparse.py\", line 1460, in add_argument\r\n    return self._add_action(action)\r\n  File \"/usr/lib/python3.10/argparse.py\", line 1826, in _add_action\r\n    self._optionals._add_action(action)\r\n  File \"/usr/lib/python3.10/argparse.py\", line 1662, in _add_action\r\n"]
+[0.143, "o", "    "]
+[0.143, "o", "action = super(_ArgumentGroup, self)._add_action(action)"]
+[0.143, "o", "\r\n"]
+[0.144, "o", "  File \"/usr/lib/python3.10/argparse.py\", line 1474, in _add_action\r\n    self._check_conflict(action)\r\n  File \"/usr/lib/python3.10/argparse.py\", line 1611, in _check_conflict\r\n    conflict_handler(action, confl_optionals)\r\n  File \"/usr/lib/python3.10/argparse.py\", line 1620, in _handle_conflict_error\r\n    raise ArgumentError(action, message % conflict_string)\r\nargparse.ArgumentError: argument --traces: conflicting option string: --traces\r\n"]

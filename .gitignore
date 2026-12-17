@@ -1,0 +1,16 @@
+# local state and secrets never belong in the repo
+.env
+.env.*
+*.key
+*.pem
+keys.json
+.patchbay/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+*.log
