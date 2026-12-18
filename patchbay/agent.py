@@ -567,7 +567,8 @@ class RepairAgent:
             )
             self.memory.record_success(recorder.signature, recorder.signature_human, recipe)
         path = recorder.save()
-        trace.flush()
+        # trace.flush() is deliberately not here: _finish runs inside the root
+        # span, and flushing there can drop it. agent_span flushes on exit.
         self.renderer.trace_id = recorder.trace_id
         self.renderer.trace_id = recorder.trace_id
         self.renderer.saved(str(path))

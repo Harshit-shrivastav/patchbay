@@ -189,6 +189,11 @@ def agent_span(recorder: Recorder, input_text: str):
         if not recorder.status.startswith("fixed"):
             span.status = "error"
             span.set_attribute("error.type", f"patchbay.{recorder.status}")
+    # The root span only closes when this block exits, and a span that is still
+    # open when the flush runs can be dropped on the way out. That is how a run
+    # once left a trace id in its journal that resolved to an empty page, so the
+    # flush belongs here, after the span is closed, not inside _finish.
+    flush()
 
 
 @contextmanager

@@ -49,8 +49,13 @@ def make_settings(repo: Path, tmp: Path, budget: Budget | None = None) -> Settin
 def copy_repo(tmp: Path) -> Path:
     target = tmp / "shoplite"
     shutil.copytree(REPO_SRC, target, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
-    # the copied tree carries the source .git, so HEAD is always the broken state
-    subprocess.run(["git", "checkout", "--", "."], cwd=target, check=True)
+    # a working tree carries the example's own .git, so HEAD is the broken state.
+    # A fresh clone ships it as plain files, so build the repo the isolation layer
+    # needs and make the broken state its first commit.
+    if (target / ".git").exists():
+        subprocess.run(["git", "checkout", "--", "."], cwd=target, check=True)
+    else:
+        subprocess.run(["git", "init", "-q", "-b", "main"], cwd=target, check=True)
     subprocess.run(["git", "add", "-A"], cwd=target, check=False)
     subprocess.run(
         ["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "broken"],

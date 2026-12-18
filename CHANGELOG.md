@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0
+
+- Fixed: the flush ran inside the root span, so a run could reach Sentry as a
+  trace with no spans, or not at all. It now runs after the span closes.
+- Fixed: the end-to-end tests needed the example's nested git repo, so `pytest`
+  failed on a fresh clone. They now build the repo themselves.
+- `search_code` tool, and the prompt trim that cuts old tool output.
+
 ## 0.4.0
 
 - Interactive shell on bare `patchbay`: slash commands, a live view, a coloured

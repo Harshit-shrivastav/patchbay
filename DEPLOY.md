@@ -10,7 +10,7 @@ Everything here is prepared, nothing is published. Each part ends with the one s
 | PyPI names `patchbay-agent`, `patchbay-cli`, `pb-fix` | free |
 | GitHub `Harshit-shrivastav/patchbay` | free (404) |
 | GitHub Pages on his account | already on for two repos, so Pages is available |
-| Wheel build | `patchbay_agent-0.3.0-py3-none-any.whl` builds, 19 files, both console scripts present |
+| Wheel build | `patchbay_agent-0.5.0-py3-none-any.whl` builds, 19 files, both console scripts present |
 
 Consequence: the distribution is `patchbay-agent`, the import package stays `patchbay`, and the command is `patchbay` (also `pb`). Install line is `pip install patchbay-agent`. `pyproject.toml` already carries this name.
 
